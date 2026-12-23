@@ -1,0 +1,18 @@
+<table>
+    <thead>
+        <tr>
+            <th class="num">#</th>
+            <th>Segment</th>
+            <th class="num">Supercomputers</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td class="num">{{position @index}}</td>
+            <td>{{segment_name}}</td>
+            <td class="num">{{computers}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

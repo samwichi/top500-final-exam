@@ -29,6 +29,7 @@ app.get('/', (req, res) => {
     res.render('home', { title: 'TOP500 Supercomputers' });
 });
 app.use('/rmax', require('./routes/rmax'));
+app.use('/segments', require('./routes/segments'));
 
 // If there is an error, show it in the terminal and tell the user
 app.use((err, req, res, next) => {
