@@ -1,0 +1,18 @@
+<p>Select a country and a list to see the total number of cores in each segment.</p>
+
+<form hx-get="/cores/results" hx-target="#results" hx-trigger="load, change">
+    <label>Country
+        <select name="country">
+            {{#each countries}}
+            <option value="{{country_id}}">{{country_name}}</option>
+            {{/each}}
+        </select>
+    </label>
+    <label>List
+        <select name="list">
+            {{> listOptions}}
+        </select>
+    </label>
+</form>
+
+<div id="results"></div>

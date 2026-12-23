@@ -1,0 +1,24 @@
+{{#if rows}}
+<table>
+    <thead>
+        <tr>
+            <th class="num">#</th>
+            <th>Segment</th>
+            <th class="num">Supercomputers</th>
+            <th class="num">Total cores</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td class="num">{{position @index}}</td>
+            <td>{{segment_name}}</td>
+            <td class="num">{{computers}}</td>
+            <td class="num">{{number cores}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+{{else}}
+<p class="message">This country has no supercomputers in this list.</p>
+{{/if}}
