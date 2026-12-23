@@ -30,6 +30,7 @@ app.get('/', (req, res) => {
 });
 app.use('/rmax', require('./routes/rmax'));
 app.use('/segments', require('./routes/segments'));
+app.use('/regions', require('./routes/regions'));
 
 // If there is an error, show it in the terminal and tell the user
 app.use((err, req, res, next) => {

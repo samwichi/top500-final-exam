@@ -1,0 +1,18 @@
+<table>
+    <thead>
+        <tr>
+            <th class="num">#</th>
+            <th>Country</th>
+            <th>Continent</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td class="num">{{position @index}}</td>
+            <td>{{country_name}}</td>
+            <td>{{continent_name}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
