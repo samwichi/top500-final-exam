@@ -1,0 +1,18 @@
+<p>Select a list and write the minimum and the maximum rank (from 1 to 500).</p>
+
+<form hx-get="/ranks/results" hx-target="#results" hx-trigger="load, submit">
+    <label>List
+        <select name="list">
+            {{> listOptions}}
+        </select>
+    </label>
+    <label>Minimum
+        <input type="number" name="min" min="1" max="500" value="1" required>
+    </label>
+    <label>Maximum
+        <input type="number" name="max" min="1" max="500" value="10" required>
+    </label>
+    <button>Search</button>
+</form>
+
+<div id="results"></div>

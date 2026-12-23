@@ -1,0 +1,28 @@
+<table>
+    <thead>
+        <tr>
+            <th class="num">Rank</th>
+            <th>Computer</th>
+            <th>Site</th>
+            <th>Country</th>
+            <th>Segment</th>
+            <th class="num">Cores</th>
+            <th class="num">Rmax (PFlop/s)</th>
+            <th class="num">Rpeak (PFlop/s)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td class="num">{{rank_no}}</td>
+            <td>{{model_name}}<br>{{manufacturer_name}}</td>
+            <td>{{site_name}}</td>
+            <td>{{country_name}}</td>
+            <td>{{segment_name}}</td>
+            <td class="num">{{number total_cores}}</td>
+            <td class="num">{{petaflops rmax_gflops}}</td>
+            <td class="num">{{petaflops rpeak_gflops}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
