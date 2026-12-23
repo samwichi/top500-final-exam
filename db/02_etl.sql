@@ -126,4 +126,11 @@ FROM original
 JOIN manufacturer ON manufacturer.manufacturer_name = original.manufacturer
 JOIN computer_model ON computer_model.model_name = original.computer;
 
--- =====
+-- ===== CHECK =====
+
+-- 21. Compare the number of rows. Both numbers must be 9000.
+SELECT (SELECT COUNT(*) FROM original) AS rows_in_file,
+       (SELECT COUNT(*) FROM ranking) AS rows_loaded;
+
+-- 22. Delete the temporary table, because it is not part of the E-R model.
+DROP TABLE original;
