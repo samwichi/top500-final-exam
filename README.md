@@ -16,6 +16,34 @@ The data come from the file given by the professor. It has 18 lists, from June 2
 
 The application uses HTML, CSS and HTMX for the pages, Express for the server and MySQL for the database.
 
+## How to run it
+
+You need Docker. Write these commands in the terminal:
+
+```
+git clone https://github.com/samwichi/top500-final-exam.git
+cd top500-final-exam
+docker compose up
+```
+
+Wait until you see "Web server listening on port 80" and open <http://localhost:8080>. The first time is slower, because Docker downloads the images and loads the data.
+
+If port 8080 is already in use, create a file `.env` with the line `WEB_PORT=8090` and open <http://localhost:8090>.
+
+To delete the database and load the data again, use `docker compose down -v` and then `docker compose up`.
+
+## Pages
+
+| Page | What it does |
+| --- | --- |
+| Sum of Rmax | Requirement 1: ordered sum of Rmax in different segments and lists |
+| Segments | Requirement 2: number of supercomputers in each segment of a list |
+| Regions | Requirement 3: countries of a region |
+| Cores | Requirement 4: total cores of each segment in a country and a list |
+| Rank search | Requirement 5: supercomputers of a list with a rank in a range |
+| History | Extra: data of one supercomputer in all the lists |
+| Countries | Extra: countries of a list, ordered by supercomputers or by Rmax |
+
 ## Database design
 
 ### E-R model
