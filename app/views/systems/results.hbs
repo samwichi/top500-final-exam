@@ -1,0 +1,25 @@
+{{#if rows}}
+<p>Select a supercomputer to see its history (maximum 50 results).</p>
+<table>
+    <thead>
+        <tr>
+            <th>Computer</th>
+            <th>Site</th>
+            <th class="num">Best rank</th>
+            <th class="num">Number of lists</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td><a href="/systems/{{system_id}}">{{model_name}}</a></td>
+            <td>{{site_name}}</td>
+            <td class="num">{{best_rank}}</td>
+            <td class="num">{{lists}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+{{else}}
+<p class="message">No supercomputer was found.</p>
+{{/if}}

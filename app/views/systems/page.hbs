@@ -1,0 +1,10 @@
+<p>Write the name of a computer or a site, for example "Oak Ridge".</p>
+
+<form hx-get="/systems/results" hx-target="#results" hx-trigger="submit">
+    <label>Computer or site
+        <input type="text" name="text" required>
+    </label>
+    <button>Search</button>
+</form>
+
+<div id="results"></div>

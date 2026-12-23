@@ -1,0 +1,32 @@
+<p><a href="/systems">Search another supercomputer</a></p>
+
+{{#if rows}}
+<table>
+    <thead>
+        <tr>
+            <th>List</th>
+            <th class="num">Rank</th>
+            <th>Computer</th>
+            <th>Site</th>
+            <th>Segment</th>
+            <th class="num">Cores</th>
+            <th class="num">Rmax (PFlop/s)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td>{{listName list_month list_year}}</td>
+            <td class="num">{{rank_no}}</td>
+            <td>{{model_name}}<br>{{manufacturer_name}}</td>
+            <td>{{site_name}}</td>
+            <td>{{segment_name}}</td>
+            <td class="num">{{number total_cores}}</td>
+            <td class="num">{{petaflops rmax_gflops}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+{{else}}
+<p class="message">This supercomputer does not exist.</p>
+{{/if}}
