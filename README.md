@@ -294,11 +294,17 @@ IGNORE 1 ROWS;
 -- ===== TRANSFORM =====
 
 -- 3. In 2018 and 2019 the segment is a number. Change the numbers to names, like in the other years.
+-- The number 1 is Academic.
 UPDATE original SET segment = 'Academic' WHERE segment = '1';
+-- The number 3 is Government.
 UPDATE original SET segment = 'Government' WHERE segment = '3';
+-- The number 4 is Industry.
 UPDATE original SET segment = 'Industry' WHERE segment = '4';
+-- The number 5 is Others.
 UPDATE original SET segment = 'Others' WHERE segment = '5';
+-- The number 6 is Research.
 UPDATE original SET segment = 'Research' WHERE segment = '6';
+-- The number 7 is Vendor.
 UPDATE original SET segment = 'Vendor' WHERE segment = '7';
 
 -- 4. South Korea has two names in the file. Use only one.
