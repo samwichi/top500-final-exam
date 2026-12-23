@@ -1,5 +1,6 @@
 const express = require('express');
 const { engine } = require('express-handlebars');
+const db = require('./db');
 
 const app = express();
 
@@ -12,7 +13,9 @@ const helpers = {
     // GFlop/s to PFlop/s, with 2 decimals
     petaflops: value => (value / 1000000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
     // The first row is 0, so add 1
-    position: index => index + 1
+    position: index => index + 1,
+    // Mark the page that is open in the menu
+    active: (path, url) => (path.startsWith(url) ? 'active' : '')
 };
 
 // Views with Handlebars
@@ -24,10 +27,27 @@ app.set('views', './views');
 app.use(express.static('public'));
 app.use(express.static('node_modules/htmx.org/dist'));
 
-// Pages
-app.get('/', (req, res) => {
-    res.render('home', { title: 'TOP500 Supercomputers' });
+// Save the address of the page for the menu
+app.use((req, res, next) => {
+    res.locals.path = req.path;
+    next();
 });
+
+// Home: the 500 supercomputers of the newest list with their segment
+app.get('/', async (req, res) => {
+    const [computers] = await db.query(
+        `SELECT ranking.rank_no, site_listing.site_name, segment.segment_name
+         FROM ranking
+         JOIN site_listing ON site_listing.list_id = ranking.list_id AND site_listing.site_id = ranking.site_id
+         JOIN segment ON segment.segment_id = site_listing.segment_id
+         WHERE ranking.list_id = (SELECT list_id FROM top500_list ORDER BY list_year DESC, list_month DESC LIMIT 1)
+         ORDER BY ranking.rank_no`
+    );
+    const [segments] = await db.query('SELECT * FROM segment ORDER BY segment_name');
+    res.render('home', { title: 'The 500 fastest supercomputers', computers: computers, segments: segments });
+});
+
+// The other pages
 app.use('/rmax', require('./routes/rmax'));
 app.use('/segments', require('./routes/segments'));
 app.use('/regions', require('./routes/regions'));

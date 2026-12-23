@@ -4,19 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{title}}</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/style.css">
     <script src="/htmx.min.js"></script>
 </head>
 <body>
     <nav>
-        <a href="/">Home</a>
-        <a href="/rmax">Sum of Rmax</a>
-        <a href="/segments">Segments</a>
-        <a href="/regions">Regions</a>
-        <a href="/cores">Cores</a>
-        <a href="/ranks">Rank search</a>
-        <a href="/systems">History</a>
-        <a href="/countries">Countries</a>
+        <a class="logo" href="/">TOP500</a>
+
+        <h2>Requirements</h2>
+        <a class="{{active path '/rmax'}}" href="/rmax">1. Sum of Rmax</a>
+        <a class="{{active path '/segments'}}" href="/segments">2. Segments</a>
+        <a class="{{active path '/regions'}}" href="/regions">3. Regions</a>
+        <a class="{{active path '/cores'}}" href="/cores">4. Cores</a>
+        <a class="{{active path '/ranks'}}" href="/ranks">5. Rank search</a>
+
+        <h2>Extra features</h2>
+        <a class="{{active path '/systems'}}" href="/systems">History</a>
+        <a class="{{active path '/countries'}}" href="/countries">Countries</a>
     </nav>
     <main>
         <h1>{{title}}</h1>

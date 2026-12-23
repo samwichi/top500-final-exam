@@ -1,2 +1,15 @@
-<p>Explore the 500 fastest supercomputers in the world, from June 2018 to November 2026.</p>
-<p>Select an option in the menu.</p>
+<p>Each square is one supercomputer of the newest list, from rank 1 to rank 500. The color is its segment.</p>
+
+<div class="legend">
+    {{#each segments}}
+    <span><i class="{{segment_name}}"></i>{{segment_name}}</span>
+    {{/each}}
+</div>
+
+<div class="squares">
+    {{#each computers}}
+    <i class="{{segment_name}}" title="{{rank_no}}. {{site_name}} ({{segment_name}})"></i>
+    {{/each}}
+</div>
+
+<p>Use the menu to explore the 18 lists, from June 2018 to November 2026.</p>
