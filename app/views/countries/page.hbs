@@ -1,0 +1,17 @@
+<p>Select a list to compare the countries.</p>
+
+<form hx-get="/countries/results" hx-target="#results" hx-trigger="load, change">
+    <label>List
+        <select name="list">
+            {{> listOptions}}
+        </select>
+    </label>
+    <label>Order
+        <select name="order">
+            <option value="computers">Number of supercomputers</option>
+            <option value="rmax">Sum of Rmax</option>
+        </select>
+    </label>
+</form>
+
+<div id="results"></div>

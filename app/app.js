@@ -34,6 +34,7 @@ app.use('/regions', require('./routes/regions'));
 app.use('/cores', require('./routes/cores'));
 app.use('/ranks', require('./routes/ranks'));
 app.use('/systems', require('./routes/systems'));
+app.use('/countries', require('./routes/countries'));
 
 // If there is an error, show it in the terminal and tell the user
 app.use((err, req, res, next) => {

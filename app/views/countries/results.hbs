@@ -1,0 +1,22 @@
+<table>
+    <thead>
+        <tr>
+            <th class="num">#</th>
+            <th>Country</th>
+            <th class="num">Supercomputers</th>
+            <th class="num">Total cores</th>
+            <th class="num">Sum of Rmax (PFlop/s)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td class="num">{{position @index}}</td>
+            <td>{{country_name}}</td>
+            <td class="num">{{computers}}</td>
+            <td class="num">{{number cores}}</td>
+            <td class="num">{{petaflops total}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
