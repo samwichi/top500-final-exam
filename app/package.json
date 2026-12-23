@@ -1,0 +1,11 @@
+{
+  "name": "top500",
+  "version": "1.0.0",
+  "main": "app.js",
+  "dependencies": {
+    "express": "5.3.0",
+    "express-handlebars": "9.0.6",
+    "htmx.org": "4.0.1",
+    "mysql2": "3.27.0"
+  }
+}

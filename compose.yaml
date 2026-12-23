@@ -1,0 +1,38 @@
+name: top500-final-exam
+
+volumes:
+  top500-data:
+
+services:
+  # The database
+  mysql:
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-top500root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-top500}
+      MYSQL_USER: ${MYSQL_USER:-top500}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-top500pass}
+    volumes:
+      - top500-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  # The web application. It waits until the database is ready.
+  web:
+    build: ./app
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-top500}
+      MYSQL_USER: ${MYSQL_USER:-top500}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-top500pass}
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      mysql:
+        condition: service_healthy

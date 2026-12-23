@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #1d2733;
+}
+
+/* Menu */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 14px 24px;
+    background: #1d2733;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+}
+
+/* Forms */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 16px 0;
+    padding: 16px;
+    background: #f3f6f9;
+}
+label {
+    display: grid;
+    gap: 4px;
+    font-weight: bold;
+}
+select, input, button {
+    padding: 8px 10px;
+    font-size: 16px;
+}
+button {
+    border: 0;
+    color: white;
+    background: #0b5cad;
+    cursor: pointer;
+}
+
+/* Tables */
+#results {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #d5dce4;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background: #f3f6f9;
+}
+.num {
+    text-align: right;
+}
+.message {
+    padding: 12px;
+    background: #fff3d6;
+}
