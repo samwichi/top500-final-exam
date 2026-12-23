@@ -1,0 +1,28 @@
+{{#if rows}}
+<table>
+    <thead>
+        <tr>
+            <th class="num">#</th>
+            <th>List</th>
+            <th>Segment</th>
+            <th class="num">Supercomputers</th>
+            <th class="num">Sum of Rmax (GFlop/s)</th>
+            <th class="num">Sum of Rmax (PFlop/s)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each rows}}
+        <tr>
+            <td class="num">{{position @index}}</td>
+            <td>{{listName list_month list_year}}</td>
+            <td>{{segment_name}}</td>
+            <td class="num">{{computers}}</td>
+            <td class="num">{{number total}}</td>
+            <td class="num">{{petaflops total}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+{{else}}
+<p class="message">There are no supercomputers for this selection.</p>
+{{/if}}

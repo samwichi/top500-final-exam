@@ -28,6 +28,7 @@ app.use(express.static('node_modules/htmx.org/dist'));
 app.get('/', (req, res) => {
     res.render('home', { title: 'TOP500 Supercomputers' });
 });
+app.use('/rmax', require('./routes/rmax'));
 
 // If there is an error, show it in the terminal and tell the user
 app.use((err, req, res, next) => {
